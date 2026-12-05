@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e9f2f1">
+  <title>Explore · ReadMood</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Lora:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+  .book-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, 150px) !important;
+    gap: 28px 20px !important;
+    justify-content: center;
+  }
+  .book-grid img {
+    width: 150px !important;
+    height: 220px !important;
+    object-fit: cover;
+    border-radius: 4px;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+  }
+  .book-grid h3 {
+    font-size: 14px !important;
+    margin: 8px 0 2px;
+  }
+  .book-grid p {
+    font-size: 12px !important;
+    margin: 2px 0;
+  }
+  .book-grid .desc {
+    display: none !important;
+  }
+</style>
+<style>
+  body {
+    margin: 0;
+    overflow-x: hidden;
+  }
+  .page-content {
+    max-width: 650px;
+    margin: 0 auto !important;
+    padding: 20px;
+    box-sizing: border-box;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    line-height: 1.7;
+    overflow-wrap: break-word;
+  }
+  .page-content img {
+    max-width: 100%;
+    height: auto;
+  }
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+<main class="container">
+  <div class="page-title">
+    <h1>Explore</h1>
+    <p>Search the library or filter by mood.</p>
+  </div>
+
+  <div class="toolbar">
+    <input class="search" id="search" type="search" placeholder="Search by title, author or theme…" aria-label="Search books">
+    <select class="select" id="sort" aria-label="Sort books">
+      <option value="mood">Sort: Mood</option>
+      <option value="title">Sort: Title A–Z</option>
+      <option value="author">Sort: Author A–Z</option>
+      <option value="year">Sort: Oldest first</option>
+    </select>
+  </div>
+  <div class="pills" id="pills"></div>
+  <p class="result-count" id="count"></p>
+  <div class="book-grid" id="grid" style="margin-bottom:60px"></div>
+</main>
+<div id="site-footer"></div>
+<script src="js/books.js"></script>
+<script src="js/mood.js"></script>
+<script>
+  const grid = document.getElementById("grid");
+  const searchEl = document.getElementById("search");
+  const sortEl = document.getElementById("sort");
+  const pillsEl = document.getElementById("pills");
+  let activeMood = new URLSearchParams(location.search).get("mood") || "all";
+  if (activeMood !== "all" && !MOODS[activeMood]) activeMood = "all";
+
+  pillsEl.innerHTML = `<button class="pill" data-mood="all">All</button>` +
+    Object.entries(MOODS).map(([k, m]) => `<button class="pill" data-mood="${k}">${m.emoji} ${m.name}</button>`).join("");
+
+  const yearOf = b => parseInt(b.year, 10);
+
+  function update() {
+    const q = searchEl.value.trim().toLowerCase();
+    let list = BOOKS.filter(b =>
+      (activeMood === "all" || b.mood === activeMood) &&
+      (!q || (b.title + " " + b.author + " " + b.desc + " " + MOODS[b.mood].name).toLowerCase().includes(q))
+    );
+    const s = sortEl.value;
+    if (s === "title")  list.sort((a, b) => a.title.localeCompare(b.title));
+    if (s === "author") list.sort((a, b) => a.author.localeCompare(b.author));
+    if (s === "year")   list.sort((a, b) => yearOf(a) - yearOf(b));
+    pillsEl.querySelectorAll(".pill").forEach(p => p.classList.toggle("active", p.dataset.mood === activeMood));
+    document.getElementById("count").textContent = list.length + (list.length === 1 ? " book" : " books");
+    renderBooks(grid, list, "No books match your search.");
+  }
+
+  pillsEl.addEventListener("click", e => {
+    const p = e.target.closest(".pill");
+    if (!p) return;
+    activeMood = p.dataset.mood;
+    update();
+  });
+  searchEl.addEventListener("input", update);
+  sortEl.addEventListener("change", update);
+  bindFavouriteButtons();
+  update();
+</script>
+</body>
+</html>
+

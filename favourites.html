@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e9f2f1">
+  <title>Favourites · ReadMood</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Lora:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main class="container">
+  <div class="page-title">
+    <h1>Your favourites</h1>
+    <p>Books you've saved. They are stored in this browser only.</p>
+  </div>
+  <div class="book-grid" id="grid" style="margin:28px 0 60px"></div>
+</main>
+<div id="site-footer"></div>
+<script src="js/books.js"></script>
+<script src="js/mood.js"></script>
+<script>
+  const grid = document.getElementById("grid");
+  function update() {
+    const favs = getFavourites();
+    const list = BOOKS.filter(b => favs.includes(b.id));
+    renderBooks(grid, list, 'No favourites yet. Tap ♡ on any book in <a href="explore.html" style="color:var(--accent);font-weight:700">Explore</a>.');
+  }
+  bindFavouriteButtons(update);
+  update();
+</script>
+</body>
+</html>

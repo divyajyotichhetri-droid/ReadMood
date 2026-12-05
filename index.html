@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e9f2f1">
+  <title>ReadMood · Every mood has a story</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Lora:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css"> 
+</head>
+<body>
+<div id="site-header"></div>
+<main>
+  <section class="hero container">
+    <div class="hero-logo">
+      <div class="logo" id="hero-logo"></div>
+      <span class="tagline">Every mood has a story.</span>
+    </div>
+    <h1>How are you <em>feeling</em> today?</h1>
+    <p>Pick a mood and read a classic book, start to finish, right here in your browser.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary btn-big" href="explore.html">Explore all books</a>
+      <button class="btn btn-big" id="surprise">🎲 Surprise me</button>
+    </div>
+    <div class="stats">
+      <div><strong>8</strong>moods</div>
+      <div><strong>40</strong>full books</div>
+      <div><strong>Free</strong>to read</div>
+    </div>
+  </section>
+
+  <section class="section container">
+    <h2>Choose your mood</h2>
+    <p class="sub">Each mood has five hand-picked classics.</p>
+    <div class="mood-grid" id="mood-grid"></div>
+  </section>
+
+  <section class="section container" id="continue-section" hidden>
+    <h2>Continue reading</h2>
+    <p class="sub">Pick up where you left off.</p>
+    <div class="book-grid" id="continue-grid"></div>
+  </section>
+</main>
+<div id="site-footer"></div>
+<script src="js/books.js"></script>
+<script src="js/mood.js"></script>
+<script>
+  document.getElementById("hero-logo").innerHTML = logoHTML("hero", 72);
+
+  const countBy = m => BOOKS.filter(b => b.mood === m).length;
+  document.getElementById("mood-grid").innerHTML = Object.entries(MOODS).map(([key, m]) => `
+    <a class="mood-card" href="explore.html?mood=${key}" style="--c1:${m.c1};--c2:${m.c2}">
+      <div class="emoji">${m.emoji}</div>
+      <h3>${m.name}</h3>
+      <p>${m.blurb}</p>
+      <p style="margin-top:8px;font-weight:700">${countBy(key)} books →</p>
+    </a>`).join("");
+
+  document.getElementById("surprise").addEventListener("click", () => {
+    const b = BOOKS[Math.floor(Math.random() * BOOKS.length)];
+    location.href = "reader.html?book=" + b.id;
+  });
+
+  const inProgress = BOOKS.filter(b => { const p = getProgress(b.id); return p && p.pct > 0 && p.pct < 100; });
+  if (inProgress.length) {
+    document.getElementById("continue-section").hidden = false;
+    renderBooks(document.getElementById("continue-grid"), inProgress);
+    bindFavouriteButtons();
+  }
+</script>
+</body>
+</html> 
+

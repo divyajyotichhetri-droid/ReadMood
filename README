@@ -1,0 +1,111 @@
+# 📚 ReadMood
+
+> **Every mood has a story.**
+
+ReadMood is a website that suggests classic books based on how you feel. Pick a mood, choose a book and read it right in your browser, for free.
+
+🔗 **Live site:** https://divyajyotichhetri-droid.github.io/ReadMood/
+
+---
+
+## 📖 About the project
+
+Choosing what to read can be hard. ReadMood makes it simpler by asking one question: **"How are you feeling today?"** Each mood has five hand-picked classics, so you can find a story without searching through a long list.
+
+## ✨ Features
+
+- **Mood-based browsing:** 8 moods with 5 books each
+- **40 classic books:** read from start to finish
+- **Explore page:** search the library, sort it and filter by mood
+- **Favourites:** save the books you like with ♡
+- **Surprise me:** get a random pick
+- **No sign-up:** just open and read
+
+## 🎭 Moods
+
+| Mood | What you will find |
+|---|---|
+|  Romantic | Love stories, relationships and classic romance |
+|  Mystery | Detective stories, puzzles, clues and suspense |
+|  Comfort | Cozy, peaceful, heartwarming stories |
+|  Fantasy | Magic, imaginary worlds, adventures and fantasy |
+|  Emotional | Deep stories, sadness, hope, sacrifice and human emotions |
+|  Motivated | Self-growth, discipline, wisdom and inspiration |
+|  Fun | Comedy, entertaining adventures and lighthearted stories |
+|  Thriller | Dark fiction, horror, suspense and psychological tension |
+
+##  Some books in the library
+
+- *Pride and Prejudice* by Jane Austen
+- *A Christmas Carol* by Charles Dickens
+- *Les Misérables* by Victor Hugo
+- *A Little Princess* by Frances Hodgson Burnett
+- *The Railway Children* by E. Nesbit
+- *Black Beauty* by Anna Sewell
+
+##  How to use
+
+1. Open the website.
+2. Choose a mood on the home page.
+3. Pick a book and click **Read**.
+4. Click ♡ to add a book to your favourites.
+
+##  Built with
+
+- **HTML** for the pages
+- **CSS** for the design and mobile layout
+- **JavaScript** for moods, search and favourites
+- **Node.js** for the book download script
+
+##  Project structure
+
+```
+readmood/
+├── books/                  # Book text files
+├── books-html/             # Book pages (HTML version)
+├── css/
+│   └── style.css           # Styles
+├── images/
+│   └── covers/             # Book covers
+├── js/
+│   ├── books.js
+│   ├── mood.js
+│   └── Reader.js
+├── download_books.js       # Download script
+├── explore.html            # Search and filter books
+├── favourites.html         # Saved books
+├── index.html              # Home page
+├── reader.html             # Opens the selected book
+└── README.md
+```
+
+## 💻 Run locally
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/divyajyotichhetri-droid/ReadMood.git
+   ```
+2. Open the `readmood` folder in VS Code.
+3. Install the **Live Server** extension.
+4. Click **Go Live**.
+
+## ⚠️ Known limitations
+
+- Some books do not include all of their original illustrations.
+- The book pages do not have a chapter menu or theme settings.
+
+## 🔮 Future improvements
+
+- Add the missing illustrations
+- Add a chapter menu, text size and dark mode to book pages
+- Remember the last reading position
+- Add more moods and books
+
+## 🙏 Credits
+
+Book texts and illustrations come from [Project Gutenberg](https://www.gutenberg.org/).
+
+## 👤 Author
+
+**Your Name**
+GitHub: [Divya_Jyoti_Chhetri](https://github.com/divyajyotichhetri-droid)

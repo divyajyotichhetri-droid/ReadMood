@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e9f2f1">
+  <title>Reader · ReadMood</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Lora:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css">
+  <script>
+    (function () {
+      var book = new URLSearchParams(location.search).get('book');
+      if (!book) return;
+      var page = 'books-html/' + encodeURIComponent(book) + '/index.html';
+      fetch(page, { method: 'HEAD' }).then(function (r) {
+        if (r.ok) location.replace(page);
+      });
+    })();
+  </script>
+</head>
+</head>
+<body class="reader-page">
+<div class="reader" id="reader" data-theme="light">
+  <div class="reader-top">
+    <a class="back" href="explore.html">← <span class="hide-sm">Library</span></a>
+    <div class="reader-title">
+      <strong id="book-title">Loading…</strong>
+      <span id="book-author"></span>
+    </div>
+    <div class="tools">
+      <select id="chapter-select" aria-label="Chapter"></select>
+      <button class="btn" id="font-minus" aria-label="Smaller text">A−</button>
+      <button class="btn" id="font-plus" aria-label="Larger text">A+</button>
+      <select id="theme" aria-label="Theme">
+        <option value="light">Light</option>
+        <option value="sepia">Sepia</option>
+        <option value="dark">Dark</option>
+      </select>
+      <button class="btn" id="reader-fav">♡</button>
+    </div>
+  </div>
+  <div class="progress-track"><div id="progress-bar"></div></div>
+
+  <div class="stage">
+    <button class="nav-zone js-prev" aria-label="Previous page">‹</button>
+    <div class="page-wrap">
+      <div id="status" class="status">Loading book…</div>
+      <div class="viewport" id="viewport" hidden>
+        <div class="page-content" id="page-content"></div>
+      </div>
+    </div>
+    <button class="nav-zone js-next" aria-label="Next page">›</button>
+  </div>
+
+  <div class="reader-bottom">
+    <button class="btn bar-btn js-prev" aria-label="Previous page">‹ Prev</button>
+    <div class="reader-info"><span id="page-info"></span><span id="progress-pct"></span></div>
+    <button class="btn bar-btn js-next" aria-label="Next page">Next ›</button>
+  </div>
+</div>
+<script src="js/books.js"></script>
+<script src="js/mood.js"></script>
+<script src="js/reader.js"></script>
+</body>
+</html>
+
