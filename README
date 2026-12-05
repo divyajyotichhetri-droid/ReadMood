@@ -76,7 +76,7 @@ readmood/
 ├── favourites.html         # Saved books
 ├── index.html              # Home page
 ├── reader.html             # Opens the selected book
-└── README.md
+└── README
 ```
 
 ## 💻 Run locally
