@@ -85,7 +85,7 @@ readmood/
    ```bash
    git clone https://github.com/divyajyotichhetri-droid/ReadMood.git
    ```
-2. Open the `readmood` folder in VS Code.
+2. Open the `ReadMood` folder in VS Code.
 3. Install the **Live Server** extension.
 4. Click **Go Live**.
 
@@ -107,5 +107,5 @@ Book texts and illustrations come from [Project Gutenberg](https://www.gutenberg
 
 ## 👤 Author
 
-**Your Name**
-GitHub: [Divya_Jyoti_Chhetri](https://github.com/divyajyotichhetri-droid)
+**Divya Jyoti Chhetri**
+GitHub: [@divyajyotichhetri-droid](https://github.com/divyajyotichhetri-droid)
